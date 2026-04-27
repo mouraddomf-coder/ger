@@ -1,0 +1,1138 @@
+/* ═══════════════════════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: #374151;
+  background: linear-gradient(135deg, #00142e 0%, #082236 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* ✦ Perfect center: both horizontally AND vertically */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* ✦ Padding acts as minimum breathing room so card never touches edges */
+  padding: 40px 24px;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  position: relative;
+}
+
+
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+input {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   APP LAYOUT
+═══════════════════════════════════════════════════════════════ */
+.app-layout {
+  display: flex;
+  /* ✦ Centered with margin auto — most reliable cross-browser approach */
+  width: 100%;
+  max-width: 1760px;
+  margin: 0 auto;
+  /* ✦ Shorter height + wider width = clear landscape rectangle, not square */
+  height: calc(100vh - 160px);
+  min-height: 500px;
+  overflow: hidden;
+
+  /* ══ GLASSMORPHISM ══ */
+  /* Semi-transparent frosted white — aurora gradient shows through */
+  background: rgba(255, 255, 255, 0.55);
+  /* Frosted glass blur */
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  /* ✦ Large radius = modern, fluid feel */
+  border-radius: 24px;
+  /* ✦ Directional glass border highlights */
+  border-top:    1px solid rgba(255, 255, 255, 0.90);
+  border-left:   1px solid rgba(255, 255, 255, 0.65);
+  border-right:  1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(200, 210, 230, 0.30);
+  /* ✦ Layered shadow: inner glow + deep ambient lift */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.80),   /* top inner highlight */
+    inset 0 -1px 0 rgba(180, 190, 220, 0.20),  /* bottom inner shadow */
+    0 4px 8px   rgba(130, 120, 180, 0.08),     /* close lavender tint */
+    0 12px 32px rgba(110, 100, 170, 0.12),     /* mid-range depth */
+    0 40px 80px rgba( 90,  80, 160, 0.14);     /* deep ambient lift */
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════════════════════════ */
+.sidebar {
+  width: 200px;
+  min-width: 200px;
+  /* ✦ Reference: pure white card sidebar (matches the image exactly) */
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  /* ✦ No heavy border — just a faint lavender separator */
+  border-right: 1px solid rgba(210, 205, 235, 0.40);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  z-index: 10;
+}
+
+/* Scrollbar for sidebar */
+.sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  /* ✦ Reference: very subtle scrollbar */
+  background: #eeeff1;
+  border-radius: 2px;
+}
+
+/* ── Logo ── */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 18px 16px 14px;
+  /* ✦ No divider — matches the clean card look of the reference */
+  border-bottom: none;
+}
+
+.logo-icon {
+  width: 30px;
+  height: 30px;
+  /* ✦ Reference: warm amber-orange logo square */
+  background: linear-gradient(145deg, #f5a623 0%, #f97316 100%);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* ✦ Reference: soft amber glow under logo */
+  box-shadow: 0 2px 6px rgba(249, 115, 22, 0.28);
+}
+
+.logo-g {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.logo-name {
+  font-size: 13px;
+  font-weight: 700;
+  /* ✦ Reference: near-black text for brand name */
+  color: #0f1623;
+  letter-spacing: -0.2px;
+}
+
+.logo-sub {
+  font-size: 9.5px;
+  /* ✦ Reference: light muted gray for sub-label */
+  color: #a8b0bc;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+}
+
+/* ── Sidebar Search ── */
+.sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 12px 8px;
+  padding: 6px 10px;
+  /* ✦ Very clean off-white pill matching reference */
+  background: rgba(240, 241, 247, 0.80);
+  border: 1px solid rgba(210, 215, 230, 0.60);
+  border-radius: 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.sidebar-search:focus-within {
+  border-color: #d0d3d9;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.07);
+}
+
+.search-icon {
+  /* ✦ Reference: soft gray search icon */
+  color: #b2b9c5;
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 11.5px;
+  /* ✦ Reference: medium gray text */
+  color: #4b5563;
+  min-width: 0;
+}
+
+.search-input::placeholder {
+  /* ✦ Reference: very pale placeholder */
+  color: #c0c7d2;
+}
+
+.search-shortcut {
+  font-size: 9.5px;
+  /* ✦ Reference: light badge for keyboard shortcut */
+  color: #b8bfcc;
+  background: #eceff3;
+  border-radius: 3px;
+  padding: 1px 4px;
+  letter-spacing: 0.3px;
+}
+
+/* ── Sidebar Nav ── */
+.sidebar-nav {
+  flex: 1;
+  padding: 4px 0 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* ✦ More vertical margin = more breathing room between items */
+  padding: 11px 12px;
+  margin: 6px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #7b8393;
+  border-radius: 10px;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  position: relative;
+}
+
+.nav-item:hover {
+  /* ✦ Very soft lavender hover tint */
+  background: rgba(100, 110, 230, 0.07);
+  color: #4b5563;
+}
+
+.nav-item.active {
+  /* ✦ Solid indigo-violet pill — exactly like the reference image active item */
+  background: linear-gradient(135deg, #5b5ef5 0%, #4f46e5 100%);
+  color: #ffffff;
+  font-weight: 600;
+  /* ✦ Soft glow under the pill */
+  box-shadow: 0 4px 14px rgba(91, 94, 245, 0.40);
+}
+
+/* ✦ Remove the left accent bar — replaced by the full pill */
+.nav-item.active::before {
+  display: none;
+}
+
+.nav-icon {
+  flex-shrink: 0;
+  opacity: 0.65;
+}
+
+.nav-item.active .nav-icon {
+  opacity: 1;
+  /* White icon on the indigo pill */
+  color: #ffffff;
+}
+
+/* ── Nav Group ── */
+.nav-group {
+  margin: 0;
+}
+
+.nav-group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin: 6px 8px 2px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #7b8393;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background 0.15s, color 0.15s;
+  user-select: none;
+}
+
+.nav-group-header:hover {
+  background: rgba(100, 110, 230, 0.07);
+  color: #4b5563;
+}
+
+.nav-group-label {
+  flex: 1;
+}
+
+.chevron {
+  /* ✦ Reference: light gray chevron */
+  color: #b2b9c5;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.chevron.open {
+  transform: rotate(0deg);
+}
+
+.nav-group-children {
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+  max-height: 300px;
+}
+
+.nav-group-children.collapsed {
+  max-height: 0;
+}
+
+.nav-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 34px;
+  margin: 2px 8px;
+  font-size: 11.5px;
+  color: #7b8493;
+  font-weight: 400;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-child:hover {
+  background: rgba(100, 110, 230, 0.05);
+  color: #4b5563;
+}
+
+.nav-child.active-child {
+  color: #4f46e5;
+  font-weight: 500;
+  background: rgba(79, 70, 229, 0.08);
+}
+
+/* ── Sidebar Footer ── */
+.sidebar-footer {
+  /* ✦ Reference: faint top border */
+  border-top: 1px solid #f2f2f4;
+  padding: 6px 0 0;
+}
+
+.footer-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #7b8493;
+  border-radius: 10px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.footer-link svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.footer-link:hover {
+  background: rgba(100, 110, 230, 0.07);
+  color: #4b5563;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin: 4px 8px 12px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.sidebar-user:hover {
+  background: #f8f9fb;
+}
+
+.user-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  /* ✦ Reference: medium indigo-to-violet gradient avatar */
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 12px;
+  font-weight: 600;
+  /* ✦ Reference: dark near-black for user name */
+  color: #161c27;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-role {
+  font-size: 10px;
+  /* ✦ Reference: pale gray for role label */
+  color: #a8b0bc;
+}
+
+.user-chevron {
+  /* ✦ Reference: very pale chevron */
+  color: #c8cdd8;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════════════════════════════ */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* ✦ Reference: very light warm-gray main background */
+  background: #f4f5f7;
+  padding: 22px 26px 30px;
+}
+
+/* Page Header */
+.page-header {
+  margin-bottom: 28px;
+  padding: 40px 32px;
+  /* ✦ Fade from solid white on the left (for text readability) to transparent on the right to reveal the 3D wave */
+  background-image: 
+    linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.7) 40%, rgba(255, 255, 255, 0.1) 100%),
+    url('assets/header_bg.png');
+  background-size: cover;
+  background-position: right center;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle decorative glow inside the header */
+.page-header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, rgba(255,255,255,0) 70%);
+  transform: translate(30%, -30%);
+  pointer-events: none;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f1623;
+  letter-spacing: -0.6px;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Toolbar ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5.5px 11px;
+  font-size: 12px;
+  font-weight: 500;
+  /* ✦ Reference: dark-gray button text */
+  color: #374151;
+  /* ✦ Reference: white pill with subtle border */
+  background: #ffffff;
+  border: 1px solid #e3e5e9;
+  border-radius: 6px;
+  /* ✦ Reference: extremely subtle drop shadow on toolbar pills */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: background 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+
+.toolbar-btn:hover {
+  background: #f8f9fb;
+  border-color: #d0d3d9;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+.toolbar-btn.icon-only {
+  padding: 5.5px 8px;
+}
+
+.toolbar-btn svg {
+  /* ✦ Reference: soft gray toolbar icons */
+  color: #7b8493;
+}
+
+/* Search Catalogue */
+.search-catalogue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5.5px 10px;
+  /* ✦ Reference: white search area */
+  background: #ffffff;
+  border: 1px solid #e3e5e9;
+  border-radius: 6px;
+  min-width: 190px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.search-catalogue:focus-within {
+  border-color: #c7cef8;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.09);
+}
+
+.search-catalogue svg:first-child {
+  /* ✦ Reference: pale gray catalogue search icon */
+  color: #b2b9c5;
+  flex-shrink: 0;
+}
+
+.catalogue-input {
+  flex: 1;
+  font-size: 12px;
+  color: #374151;
+  min-width: 0;
+}
+
+.catalogue-input::placeholder {
+  /* ✦ Reference: very pale placeholder text */
+  color: #bec5d0;
+}
+
+.dropdown-arrow {
+  /* ✦ Reference: faint dropdown chevron */
+  color: #b2b9c5;
+  flex-shrink: 0;
+}
+
+/* Ajouter Button */
+.btn-ajouter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  /* ✦ Reference: solid indigo-blue "Ajouter" button — no gradient, flat */
+  background: #4f51e8;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+  /* ✦ Reference: subtle shadow under action button */
+  box-shadow: 0 1px 4px rgba(79, 81, 232, 0.3);
+  white-space: nowrap;
+}
+
+.btn-ajouter:hover {
+  background: #4345d6;
+  box-shadow: 0 3px 10px rgba(67, 69, 214, 0.38);
+  transform: translateY(-0.5px);
+}
+
+.btn-ajouter:active {
+  transform: translateY(0);
+  background: #3e40c8;
+}
+
+/* ── Cards Grid ── */
+.cards-grid {
+  display: grid;
+  /* ✦ Cards are now taller and wider, matching the reference portrait ratio */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* ── Card Base ── */
+.card {
+  /* ✦ Dynamic Background Variable */
+  --card-bg-img: url('');
+  /* ✦ Large modern border radius matching reference */
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* ✦ Tall portrait ratio */
+  min-height: 320px;
+  border: none;
+  /* ✦ Soft shadow for floating effect */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  z-index: 1; /* Stacking context to contain ::before */
+}
+
+/* ✦ Background layer separated to allow zooming without affecting text */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform 0.35s ease-in-out;
+  /* Default background fallback if image fails */
+  background-color: #1e293b;
+}
+
+.card:hover {
+  /* ✦ Reference: gentle lift on hover */
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card:hover::before {
+  /* ✦ Subtle zoom effect on the image */
+  transform: scale(1.05);
+}
+
+/* ✦ Thematic 3D Images per card using CSS Variables (Colors Removed) */
+.card:nth-child(1) { --card-bg-img: url('assets/3d/docs.png'); }
+.card:nth-child(1)::before {
+  background-image: var(--card-bg-img);
+}
+
+.card:nth-child(2) { --card-bg-img: url('assets/3d/classement.png'); }
+.card:nth-child(2)::before {
+  background-image: var(--card-bg-img);
+}
+
+.card:nth-child(3) { --card-bg-img: url('assets/3d/banque.png'); }
+.card:nth-child(3)::before {
+  background-image: var(--card-bg-img);
+}
+
+.card:nth-child(4) { --card-bg-img: url('assets/3d/comptable.png'); }
+.card:nth-child(4)::before {
+  background-image: var(--card-bg-img);
+}
+
+.card:nth-child(5) { --card-bg-img: url('assets/3d/balance_tier.png'); }
+.card:nth-child(5)::before {
+  background-image: var(--card-bg-img);
+}
+
+.card:nth-child(6) { --card-bg-img: url('assets/3d/balance.png'); }
+.card:nth-child(6)::before {
+  background-image: var(--card-bg-img);
+}
+
+.card:nth-child(7) { --card-bg-img: url('assets/3d/entreprise.png'); }
+.card:nth-child(7)::before {
+  background-image: var(--card-bg-img);
+}
+
+.card:nth-child(8) { --card-bg-img: url('assets/3d/couts.png'); }
+.card:nth-child(8)::before {
+  background-image: var(--card-bg-img);
+}
+
+.card:nth-child(9) { --card-bg-img: url('assets/3d/pilotage.png'); }
+.card:nth-child(9)::before {
+  background-image: var(--card-bg-img);
+}
+
+/* Card Header */
+.card-header {
+  /* ✦ Increased padding so the gradient has room to smoothly fade out */
+  padding: 24px 20px 32px;
+  /* ✦ No divider */
+  border-bottom: none;
+  /* ✦ Soft gradient overlay for text readability */
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.card-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  /* ✦ White text to contrast with vibrant gradients */
+  color: #ffffff;
+  line-height: 1.3;
+  /* Allow wrapping so text is readable */
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.card-theme-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-right: 4px;
+  vertical-align: text-bottom;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.card-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  /* ✦ White icons mimicking the heart icon in reference */
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.card-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  /* ✦ Semi-transparent white to match subtitle and look premium against dark gradient */
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.card-icon-btn:hover {
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.card-action-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.card-subtitle {
+  font-size: 11px;
+  /* ✦ Translucent white for subtitle */
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.4;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-url {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Card Body */
+.card-body {
+  flex: 1;
+  display: flex;
+  align-items: flex-end; /* Push to bottom */
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ✦ The card app label styled as the "READ MORE" white pill */
+.card-app-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0px;
+  color: #1a202c;
+  background: #ffffff;
+  width: 100%;
+  padding: 14px 10px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  /* ✦ Forcer le texte sur 1 ligne */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card:hover .card-app-label {
+  transform: scale(1.02);
+}
+
+.card-label-blue {
+  color: #1a202c;
+}
+
+/* ── Active / Selected Card ── */
+.card-active {
+  /* ✦ White glowing border for active state instead of yellow */
+  box-shadow: 0 0 0 3px #ffffff, 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-active:hover {
+  box-shadow: 0 0 0 3px #ffffff, 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.card-body-highlight {
+  background: transparent;
+  flex-direction: column;
+  gap: 16px;
+  /* Center items inside the highlight */
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.card-inner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+}
+
+.app-icon-orange {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  /* ✦ Reference: soft warm amber icon background */
+  background: linear-gradient(145deg, #fef3c7 0%, #fde68a 100%);
+  border: 1px solid #f5a623;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* ✦ Reference: amber icon color */
+  color: #d97706;
+}
+
+.card-active .card-app-label {
+  /* ✦ Reference: amber orange text label on selected card */
+  color: #e08b0a;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Large desktop: give a bit more breathing room ── */
+@media (min-width: 1400px) {
+  .app-layout {
+    max-width: 1900px;
+  }
+}
+
+/* ── Tablet landscape (900px – 1199px) ── */
+@media (max-width: 1199px) {
+  body {
+    /* ✦ 40px top & bottom on tablet landscape */
+    padding: 40px 20px;
+  }
+
+  .app-layout {
+    height: calc(100vh - 80px);
+  }
+
+  .sidebar {
+    width: 180px;
+    min-width: 180px;
+  }
+
+  .main-content {
+    padding: 20px 20px 26px;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
+  }
+}
+
+/* ── Tablet portrait (600px – 899px) ── */
+@media (max-width: 899px) {
+  body {
+    /* ✦ 28px top & bottom on tablet portrait */
+    padding: 28px 16px;
+  }
+
+  .app-layout {
+    height: calc(100vh - 56px);
+  }
+
+  .sidebar {
+    width: 160px;
+    min-width: 160px;
+  }
+
+  .main-content {
+    padding: 16px 16px 20px;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 9px;
+  }
+
+  .page-title {
+    font-size: 16px;
+  }
+
+  .toolbar {
+    gap: 8px;
+  }
+
+  .search-catalogue {
+    min-width: 160px;
+  }
+}
+
+/* ── Mobile (≤ 639px) ── */
+@media (max-width: 639px) {
+  body {
+    /* Full-bleed: no outer margin on small screens */
+    padding: 0;
+    /* Switch to top-aligned so content scrolls naturally */
+    align-items: flex-start;
+    /* Keep the same aurora gradient on mobile, slightly more vivid */
+    background:
+      radial-gradient(ellipse 100% 40% at 0% 0%, rgba(195, 160, 230, 0.65) 0%, transparent 55%),
+      radial-gradient(ellipse 80% 40% at 100% 5%, rgba(155, 190, 240, 0.50) 0%, transparent 55%),
+      linear-gradient(160deg, #ddd4f0 0%, #c8d8f5 50%, #ddeaf8 100%);
+  }
+
+  .app-layout {
+    flex-direction: column;
+    height: auto;
+    min-height: 100svh;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+  }
+
+  /* Sidebar collapses to a top bar on mobile */
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    border-right: none;
+    border-bottom: 1px solid #e9ebee;
+    max-height: 56px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .sidebar.mobile-open {
+    max-height: 100dvh;
+  }
+
+  .sidebar-logo {
+    cursor: pointer;
+    padding: 13px 14px;
+  }
+
+  .sidebar-search,
+  .sidebar-nav,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .sidebar.mobile-open .sidebar-search,
+  .sidebar.mobile-open .sidebar-nav,
+  .sidebar.mobile-open .sidebar-footer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar.mobile-open .sidebar-nav {
+    display: block;
+  }
+
+  .main-content {
+    padding: 14px 12px 24px;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .toolbar-right {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .search-catalogue {
+    min-width: 130px;
+    flex: 1;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .page-title {
+    font-size: 15px;
+  }
+
+  .page-subtitle {
+    font-size: 11px;
+  }
+}
+
+/* ── Small mobile (≤ 380px) ── */
+@media (max-width: 380px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-btn span {
+    display: none;
+  }
+
+  .toolbar-btn {
+    padding: 5.5px 8px;
+  }
+}
+
+/* ════════════════════════════════════════════
+   Drag and Drop States (SortableJS)
+════════════════════════════════════════════ */
+
+/* The placeholder left behind in the grid */
+.sortable-ghost {
+  opacity: 0.4;
+  transform: scale(0.98);
+  border: 2px dashed rgba(200, 200, 200, 0.5);
+}
+.sortable-ghost::before {
+  display: none; /* Hide image inside placeholder */
+}
+
+/* The card currently being dragged */
+.sortable-drag {
+  cursor: grabbing !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3) !important;
+  transform: scale(1.03) !important;
+  z-index: 100 !important;
+  opacity: 1 !important;
+}
+
+/* Cursor change when dragging */
+.sortable-chosen {
+  cursor: grabbing !important;
+}
